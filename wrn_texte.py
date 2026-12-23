@@ -125,17 +125,6 @@ GRENZEN = """
 """
 
 MATHE = r"""
-**Lesehilfe.** Gegeben ist ein Gang mit L Feldern; auf jedem Feld ist eine von zwei Richtungen richtig. Gesucht ist die erwartete Zahl der Schritte bis zur ersten Belohnung und bis „gelöst“.
-
-| Symbol | Bedeutung |
-|---|---|
-| $L$ | Länge des Gangs (Zahl der Felder) |
-| $k$ | Zahl der Richtungen (hier 2, genau eine richtig) |
-| $\varepsilon$ | Anteil der zufälligen Wahlen |
-| $\alpha$ | Schrittweite des Lernens |
-| $\gamma = 0{,}99$ | Abzinsung |
-| $T_i$ | erwartete Schritte ab Feld $i$ bis zum Ereignis |
-
 **Lernschritt** (Q-Learning): $Q(s,a) \leftarrow Q(s,a) + \alpha\,\bigl(r + \gamma \max_{a'} Q(s',a') - Q(s,a)\bigr)$. Start: $Q = 0$.
 
 **Erste Belohnung.** Solange $r = 0$ war, bleibt $Q = 0$, jede Wahl ist gleichverteilt. Mit $T_L = 0$ gilt

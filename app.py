@@ -72,6 +72,21 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title("🎲 Würfeln reicht nicht")
 st.markdown(TX.INTRO)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wuerfeln-reicht-nicht-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Roboter steht in einem Gang. An jedem Feld gibt es zwei Richtungen: Eine führt weiter, die andere zurück an den Anfang. Belohnt wird er erst ganz am Ende.
+
+Solange er noch nie eine Belohnung gesehen hat, weiß er nichts und muss raten. Ob er dabei absichtlich würfelt oder seinen Notizen folgt, macht keinen Unterschied, denn die Notizen sind alle gleich leer. Er braucht so viele richtige Würfe hintereinander, wie der Gang Felder hat.
+
+Darum dauert es mit jedem weiteren Feld fast doppelt so lange. Helfen kann ein Anreiz von außen, etwa hohe Anfangswerte, die Unprobiertes verlockend machen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wuerfeln-reicht-nicht-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.markdown(
     f"Erste Demo der Reihe **Erkunden bei seltener Belohnung**. Weiter: [Woher kommt der Antrieb?]({TX.ZOO}), [Das Unbekannte zuerst: R-Max]({TX.RMAX}), "
     f"[Suchen oder bleiben?]({TX.VORWISSEN}), [Neugier und das Flackerlicht]({TX.NEUGIER}) und [Welches Verfahren, wenn die Belohnung selten ist?]({TX.WAHL})."
@@ -159,11 +174,29 @@ with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(TX.GRENZEN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wuerfeln-reicht-nicht-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Gang mit L Feldern; auf jedem Feld ist eine von zwei Richtungen richtig. Gesucht ist die erwartete Zahl der Schritte bis zur ersten Belohnung und bis „gelöst“.
+
+| Symbol | Bedeutung |
+|---|---|
+| $L$ | Länge des Gangs (Zahl der Felder) |
+| $k$ | Zahl der Richtungen (hier 2, genau eine richtig) |
+| $\varepsilon$ | Anteil der zufälligen Wahlen |
+| $\alpha$ | Schrittweite des Lernens |
+| $\gamma = 0{,}99$ | Abzinsung |
+| $T_i$ | erwartete Schritte ab Feld $i$ bis zum Ereignis |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wuerfeln-reicht-nicht-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(TX.MATHE)
 
 st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Erkunden bei seltener Belohnung](https://sebastianhanisch.net/konzepte-erkunden.html)."
 )

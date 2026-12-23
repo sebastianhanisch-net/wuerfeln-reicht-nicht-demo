@@ -82,7 +82,7 @@ def test_permalink_ignoriert_unlesbares():
 def test_expander_in_reihenfolge():
     at = _app()
     labels = [e.label for e in at.expander]
-    assert labels[0] == "So funktioniert die Demo"
+    assert labels[:2] == ["💬 In einfachen Worten", "So funktioniert die Demo"]
     assert labels[-3:] == ["🔬 Fachteil: Messungen, ohne Rückfall, Literatur", "🚧 Wo die Annahmen enden", "📐 Mathematische Formulierung"]
     assert "🧊 Mit Rutschen: ohne Erkunden bleibt er oft hängen" in labels
 
